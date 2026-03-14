@@ -70,7 +70,8 @@
 
 <section>
 	<div class="photo-grid">
-		{#each filteredPhotos as photo, i}
+		<!-- ⚡ Bolt: Added unique key (photo.url) to prevent unnecessary re-renders and re-decoding of images during shuffle/filter -->
+		{#each filteredPhotos as photo, i (photo.url)}
 			<div class="photo-item">
 				<p class="title">{photo.title}</p>
 				<img

@@ -1,0 +1,3 @@
+## 2024-03-14 - Svelte #each Block Image Gallery Re-rendering
+**Learning:** In Svelte, rendering a list of elements (especially images) without a unique key in an `#each` block causes the framework to update DOM node properties (like `src`) sequentially rather than moving the nodes. For image galleries with operations like shuffling or filtering, this results in the browser unnecessarily re-decoding images and potentially triggering reflows, significantly impacting performance and causing visual stuttering.
+**Action:** Always provide a unique key (e.g., `(item.id)` or `(item.url)`) to Svelte `#each` blocks when iterating over arrays that can change order or length, especially when rendering heavy assets like images.
