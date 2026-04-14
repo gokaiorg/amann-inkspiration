@@ -1,0 +1,3 @@
+## 2023-11-20 - Category Filter Tabs Accessibility
+**Learning:** Custom tab implementations (like the category filters here) often lack screen reader context and keyboard focus states. The standard `button` with conditional `active` class is visual-only.
+**Action:** When implementing custom filter tabs, wrap them in `role="group"` with an `aria-label`, use `aria-pressed={state}` to announce active states, and always add `:focus-visible` styling to ensure clear keyboard navigation.
