@@ -58,14 +58,14 @@
 	$: filteredPhotos = shuffleArray(activeCategory === 'All' ? allPhotos : allPhotos.filter(p => p.category === activeCategory));
 </script>
 
-<div class="tabs">
-	<button on:click={() => activeCategory = 'All'} class:active={activeCategory === 'All'}>All</button>
-	<button on:click={() => activeCategory = 'Street Art'} class:active={activeCategory === 'Street Art'}>Street Art</button>
-	<button on:click={() => activeCategory = 'Paintings'} class:active={activeCategory === 'Paintings'}>Paintings</button>
-	<button on:click={() => activeCategory = 'Expositions'} class:active={activeCategory === 'Expositions'}>Expositions</button>
-	<button on:click={() => activeCategory = 'Toys'} class:active={activeCategory === 'Toys'}>Toys</button>
-	<button on:click={() => activeCategory = 'Collages'} class:active={activeCategory === 'Collages'}>Collages</button>
-	<button on:click={() => activeCategory = 'Tattoos'} class:active={activeCategory === 'Tattoos'}>Tattoos</button>
+<div class="tabs" role="group" aria-label="Filter categories">
+	<button on:click={() => activeCategory = 'All'} class:active={activeCategory === 'All'} aria-pressed={activeCategory === 'All'}>All</button>
+	<button on:click={() => activeCategory = 'Street Art'} class:active={activeCategory === 'Street Art'} aria-pressed={activeCategory === 'Street Art'}>Street Art</button>
+	<button on:click={() => activeCategory = 'Paintings'} class:active={activeCategory === 'Paintings'} aria-pressed={activeCategory === 'Paintings'}>Paintings</button>
+	<button on:click={() => activeCategory = 'Expositions'} class:active={activeCategory === 'Expositions'} aria-pressed={activeCategory === 'Expositions'}>Expositions</button>
+	<button on:click={() => activeCategory = 'Toys'} class:active={activeCategory === 'Toys'} aria-pressed={activeCategory === 'Toys'}>Toys</button>
+	<button on:click={() => activeCategory = 'Collages'} class:active={activeCategory === 'Collages'} aria-pressed={activeCategory === 'Collages'}>Collages</button>
+	<button on:click={() => activeCategory = 'Tattoos'} class:active={activeCategory === 'Tattoos'} aria-pressed={activeCategory === 'Tattoos'}>Tattoos</button>
 </div>
 
 <section>
@@ -121,6 +121,11 @@
 	}
 	.tabs button:hover {
 		color: white;
+	}
+	.tabs button:focus-visible {
+		outline: 2px solid #007bff;
+		outline-offset: 4px;
+		border-radius: 2px;
 	}
 	.photo-grid {
 		column-count: 5;
