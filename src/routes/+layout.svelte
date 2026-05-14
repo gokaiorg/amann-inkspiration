@@ -94,6 +94,11 @@
 	a:hover {
 		color: #007bff;
 	}
+	a:focus-visible {
+		outline: 2px solid #007bff;
+		outline-offset: 4px;
+		border-radius: 2px;
+	}
 	footer {
 		padding: 1rem;
 		text-align: center;
@@ -110,5 +115,10 @@
 	}
 	footer a:hover {
 		color: #007bff;
+	}
+	footer a:focus-visible {
+		outline: 2px solid #007bff;
+		outline-offset: 4px;
+		border-radius: 2px;
 	}
 </style>
