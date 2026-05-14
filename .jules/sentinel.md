@@ -1,0 +1,4 @@
+## 2024-11-20 - [Missing HTTP Security Headers]
+**Vulnerability:** The SvelteKit application was lacking basic HTTP security headers (X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Strict-Transport-Security, Permissions-Policy), leaving it susceptible to attacks like clickjacking and MIME sniffing.
+**Learning:** SvelteKit does not apply security headers by default. A custom `handle` hook in `src/hooks.server.ts` is the best place to enforce these headers globally for all responses.
+**Prevention:** Whenever starting a new SvelteKit project, immediately create `src/hooks.server.ts` and apply a standard set of security headers.
