@@ -70,7 +70,8 @@
 
 <section>
 	<div class="photo-grid">
-		{#each filteredPhotos as photo, i}
+		<!-- Use unique key (photo.url) to prevent unnecessary DOM recreation and expensive asset re-decoding during state changes -->
+		{#each filteredPhotos as photo, i (photo.url)}
 			<div class="photo-item">
 				<p class="title">{photo.title}</p>
 				<img
