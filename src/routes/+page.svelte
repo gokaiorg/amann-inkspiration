@@ -58,14 +58,17 @@
 	$: filteredPhotos = shuffleArray(activeCategory === 'All' ? allPhotos : allPhotos.filter(p => p.category === activeCategory));
 </script>
 
-<div class="tabs">
-	<button on:click={() => activeCategory = 'All'} class:active={activeCategory === 'All'}>All</button>
-	<button on:click={() => activeCategory = 'Street Art'} class:active={activeCategory === 'Street Art'}>Street Art</button>
-	<button on:click={() => activeCategory = 'Paintings'} class:active={activeCategory === 'Paintings'}>Paintings</button>
-	<button on:click={() => activeCategory = 'Expositions'} class:active={activeCategory === 'Expositions'}>Expositions</button>
-	<button on:click={() => activeCategory = 'Toys'} class:active={activeCategory === 'Toys'}>Toys</button>
-	<button on:click={() => activeCategory = 'Collages'} class:active={activeCategory === 'Collages'}>Collages</button>
-	<button on:click={() => activeCategory = 'Tattoos'} class:active={activeCategory === 'Tattoos'}>Tattoos</button>
+<div class="tabs" role="tablist" aria-label="Photo categories">
+	{#each ['All', 'Street Art', 'Paintings', 'Expositions', 'Toys', 'Collages', 'Tattoos'] as category}
+		<button
+			role="tab"
+			aria-selected={activeCategory === category}
+			on:click={() => activeCategory = category}
+			class:active={activeCategory === category}
+		>
+			{category}
+		</button>
+	{/each}
 </div>
 
 <section>
@@ -121,6 +124,11 @@
 	}
 	.tabs button:hover {
 		color: white;
+	}
+	.tabs button:focus-visible {
+		outline: 2px solid #007bff;
+		outline-offset: 4px;
+		border-radius: 4px;
 	}
 	.photo-grid {
 		column-count: 5;
