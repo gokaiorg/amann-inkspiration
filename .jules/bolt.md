@@ -1,0 +1,3 @@
+## 2024-05-18 - [Svelte Keyed Each Blocks for Heavy Assets]
+**Learning:** In SvelteKit components, `{#each}` blocks iterating over heavy assets like images must use unique keys (e.g., `(photo.url)`) to prevent unnecessary DOM recreation and expensive asset re-decoding during state changes (such as filtering or shuffling). Without keys, Svelte recreates DOM elements, leading to performance bottlenecks when images are re-rendered.
+**Action:** Always provide a unique key in `{#each}` blocks when rendering lists of heavy components or assets like images to ensure optimal performance.

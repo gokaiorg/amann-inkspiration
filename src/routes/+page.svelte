@@ -70,7 +70,8 @@
 
 <section>
 	<div class="photo-grid">
-		{#each filteredPhotos as photo, i}
+		{#each filteredPhotos as photo, i (photo.url)}
+			<!-- ⚡ Bolt Optimization: Added (photo.url) key to prevent unnecessary DOM re-creation and image re-decoding during shuffle/filter -->
 			<div class="photo-item">
 				<p class="title">{photo.title}</p>
 				<img
