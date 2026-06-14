@@ -1,0 +1,4 @@
+## 2024-06-15 - [Add Global Security Headers in SvelteKit]
+**Vulnerability:** Missing global security headers (X-Frame-Options, Strict-Transport-Security, Permissions-Policy, etc.). This makes the application susceptible to clickjacking, MIME-type sniffing, and other web vulnerabilities.
+**Learning:** In SvelteKit, the most effective way to enforce global security headers across all responses is by utilizing the `handle` hook in `src/hooks.server.ts`. This ensures that even dynamically generated pages and API endpoints receive the necessary security headers.
+**Prevention:** Always implement a `src/hooks.server.ts` file in SvelteKit applications that sets standard security headers (`X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, `Strict-Transport-Security`) before returning the response.
