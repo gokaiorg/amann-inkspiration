@@ -1,0 +1,3 @@
+## 2026-06-14 - [Accessible Tabs Pattern]
+**Learning:** Hardcoded interactive category filters in this application frequently lack native semantic structure. Translating them to `role="tablist"`/`role="tab"` structures with `aria-selected` tracking rather than simple `<button>`s provides significantly better screen-reader navigation.
+**Action:** When creating or refactoring custom filters or tabs, always include `role` attributes, track active states via `aria-selected`, and ensure explicit `:focus-visible` styles exist since default agent styles may lack adequate contrast.
